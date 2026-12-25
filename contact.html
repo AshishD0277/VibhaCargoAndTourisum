@@ -188,12 +188,22 @@
         </div>
     </footer>
 
-    <script>
+  <script>
     (function () {
         const WHATSAPP_NUMBER = '919284075192';
         const form = document.getElementById('inquiry-form');
         const waBtn = document.getElementById('whatsapp-inquiry-btn');
         const statusEl = document.getElementById('form-status');
+
+        function trackEvent(path, title) {
+            if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+                window.goatcounter.count({
+                    path: path,
+                    title: title,
+                    event: true
+                });
+            }
+        }
 
         function buildWhatsAppUrl() {
             const name = document.getElementById('name').value.trim() || 'Customer';
@@ -202,7 +212,7 @@
             const message = document.getElementById('message').value.trim() || 'Please share availability and pricing.';
 
             const text = [
-                'Hello Vibha Cargo And Tourisam (Solapur),',
+                'Hello Vibhav Transport And Travels (Solapur),',
                 'Name: ' + name,
                 'Phone: ' + phone,
                 'Service: ' + service,
@@ -216,7 +226,9 @@
             waBtn.href = buildWhatsAppUrl();
             if (!form.reportValidity()) {
                 e.preventDefault();
+                return;
             }
+            trackEvent('whatsapp-inquiry-click', 'WhatsApp Inquiry Clicked');
         });
 
         form.addEventListener('submit', async (e) => {
@@ -233,6 +245,7 @@
                 if (data.success) {
                     form.reset();
                     statusEl.textContent = 'Inquiry emailed! You can also message WhatsApp or call 9284075192.';
+                    trackEvent('form-inquiry-sent', 'Email Inquiry Submitted');
                 } else {
                     statusEl.textContent = 'Email failed. Use WhatsApp above or call Mahesh Bhise at 9284075192.';
                 }
@@ -241,7 +254,8 @@
             }
         });
     })();
-    </script>
+</script>
+
 </body>
 </html>
 
